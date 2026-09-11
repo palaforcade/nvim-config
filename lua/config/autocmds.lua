@@ -58,6 +58,23 @@ autocmd("BufEnter", {
   end,
 })
 
+-- Dim the background when the tmux pane loses focus, matching tmux's
+-- window-style dimming (tmux only paints areas nvim doesn't draw over)
+autocmd("FocusLost", {
+  group = augroup("dim_on_focus_lost", { clear = true }),
+  callback = function()
+    vim.api.nvim_set_hl(0, "Normal", { bg = "#11111b" })
+    vim.api.nvim_set_hl(0, "NormalNC", { bg = "#11111b" })
+  end,
+})
+
+autocmd("FocusGained", {
+  group = augroup("undim_on_focus_gained", { clear = true }),
+  callback = function()
+    vim.cmd.colorscheme("catppuccin")
+  end,
+})
+
 -- Auto-create directories on save
 autocmd("BufWritePre", {
   group = augroup("auto_create_dir", { clear = true }),
