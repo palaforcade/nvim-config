@@ -13,6 +13,9 @@ local parsers = {
   "markdown_inline",
   "hcl",
   "terraform",
+  "sql",
+  "jinja",
+  "jinja_inline",
 }
 
 -- filetypes whose treesitter language name differs from the filetype
@@ -21,6 +24,8 @@ local ft_overrides = {
   typescriptreact = "tsx",
   javascriptreact = "javascript",
   ["terraform-vars"] = "terraform",
+  -- dbt models are Jinja templates; SQL comes back in via an injection query
+  sql = "jinja",
 }
 
 local filetypes = vim.list_extend(vim.tbl_keys(ft_overrides), {
@@ -48,13 +53,31 @@ return {
       vim.treesitter.language.register(lang, ft)
     end
 
+    local group = vim.api.nvim_create_augroup("treesitter_start", { clear = true })
+
     vim.api.nvim_create_autocmd("FileType", {
-      -- sql is highlighted by dbtpal's Jinja-aware regex syntax file instead
+      group = group,
       pattern = filetypes,
-      callback = function()
+      callback = function(ev)
+        local is_dbt_sql = vim.bo[ev.buf].filetype == "sql"
+        if is_dbt_sql then
+          -- dbtpal ships a regex SQL syntax that fights the Jinja parser
+          vim.bo[ev.buf].syntax = ""
+        end
         pcall(vim.treesitter.start)
-        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        -- the Jinja parser has no indents query, so leave sql on its default
+        if not is_dbt_sql then
+          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+        end
       end,
     })
+
+    -- Buffers opened from the command line get their FileType before this
+    -- plugin's config runs, so replay the autocmd for them.
+    for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+      if vim.api.nvim_buf_is_loaded(buf) then
+        vim.api.nvim_exec_autocmds("FileType", { group = group, buffer = buf })
+      end
+    end
   end,
 }
