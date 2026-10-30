@@ -6,6 +6,7 @@ return {
     dependencies = {
       "williamboman/mason.nvim",
       "williamboman/mason-lspconfig.nvim",
+      "saghen/blink.cmp",
     },
     config = function()
       -- Setup Mason
@@ -36,8 +37,12 @@ return {
           map("K", vim.lsp.buf.hover, "Hover documentation")
           map("<leader>ca", vim.lsp.buf.code_action, "Code action")
           map("<leader>rn", vim.lsp.buf.rename, "Rename")
-          map("[d", vim.diagnostic.goto_prev, "Previous diagnostic")
-          map("]d", vim.diagnostic.goto_next, "Next diagnostic")
+          map("[d", function()
+            vim.diagnostic.jump({ count = -1, float = true })
+          end, "Previous diagnostic")
+          map("]d", function()
+            vim.diagnostic.jump({ count = 1, float = true })
+          end, "Next diagnostic")
           map("<leader>d", vim.diagnostic.open_float, "Show diagnostic")
 
           -- Enable inlay hints when supported (e.g. vtsls, lua_ls)
@@ -72,8 +77,8 @@ return {
         vim.fn.sign_define(hl, { text = icon, texthl = hl, numhl = hl })
       end
 
-      -- Get default capabilities from cmp_nvim_lsp
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      -- Get default capabilities from blink.cmp
+      local capabilities = require("blink.cmp").get_lsp_capabilities()
 
       -- Setup Mason-LSPConfig with handlers
       local mason_lspconfig = require("mason-lspconfig")

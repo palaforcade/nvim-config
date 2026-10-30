@@ -26,6 +26,9 @@ opt.cursorline = true
 opt.wrap = false
 opt.scrolloff = 8
 opt.sidescrolloff = 8
+opt.laststatus = 3
+opt.showmode = false
+opt.ruler = false
 
 -- Performance
 opt.updatetime = 250
@@ -47,7 +50,7 @@ opt.completeopt = "menu,menuone,noselect"
 -- Mouse
 opt.mouse = "a"
 
--- Disable netrw (using Oil instead)
+-- Disable netrw (using neo-tree instead)
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 

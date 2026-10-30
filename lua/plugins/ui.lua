@@ -5,21 +5,53 @@ return {
     version = false,
     event = "VeryLazy",
     config = function()
-      require("mini.statusline").setup({
+      local statusline = require("mini.statusline")
+      statusline.setup({
         use_icons = true,
         set_vim_settings = false,
+        content = {
+          active = function()
+            local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
+            local git = statusline.section_git({ trunc_width = 60 })
+            local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
+            local filename = statusline.section_filename({ trunc_width = 140 })
+
+            return statusline.combine_groups({
+              { hl = mode_hl, strings = { mode } },
+              { hl = "MiniStatuslineDevinfo", strings = { git, diagnostics } },
+              "%<",
+              { hl = "MiniStatuslineFilename", strings = { filename } },
+              "%=",
+              { hl = mode_hl, strings = { "%l:%v" } },
+            })
+          end,
+        },
       })
     end,
   },
 
-  -- Minimal tabline (shows open buffers)
+  -- Buffer bar (shows open buffers, offsets around neo-tree sidebar)
   {
-    "echasnovski/mini.tabline",
-    version = false,
+    "akinsho/bufferline.nvim",
+    version = "*",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
     event = "VeryLazy",
     opts = {
-      show_icons = true,
-      tabpage_section = "none",
+      options = {
+        mode = "buffers",
+        separator_style = "slant",
+        show_close_icon = false,
+        show_buffer_close_icons = true,
+        diagnostics = "nvim_lsp",
+        offsets = {
+          {
+            filetype = "neo-tree",
+            text = "File Explorer",
+            highlight = "Directory",
+            separator = true,
+          },
+        },
+      },
     },
   },
 

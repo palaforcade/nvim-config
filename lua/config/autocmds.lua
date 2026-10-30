@@ -60,9 +60,13 @@ autocmd("BufEnter", {
 
 -- Dim the background when the tmux pane loses focus, matching tmux's
 -- window-style dimming (tmux only paints areas nvim doesn't draw over)
+local saved_normal_hl, saved_normal_nc_hl
+
 autocmd("FocusLost", {
   group = augroup("dim_on_focus_lost", { clear = true }),
   callback = function()
+    saved_normal_hl = saved_normal_hl or vim.api.nvim_get_hl(0, { name = "Normal" })
+    saved_normal_nc_hl = saved_normal_nc_hl or vim.api.nvim_get_hl(0, { name = "NormalNC" })
     vim.api.nvim_set_hl(0, "Normal", { bg = "#11111b" })
     vim.api.nvim_set_hl(0, "NormalNC", { bg = "#11111b" })
   end,
@@ -71,7 +75,12 @@ autocmd("FocusLost", {
 autocmd("FocusGained", {
   group = augroup("undim_on_focus_gained", { clear = true }),
   callback = function()
-    vim.cmd.colorscheme("catppuccin")
+    if saved_normal_hl then
+      vim.api.nvim_set_hl(0, "Normal", saved_normal_hl)
+    end
+    if saved_normal_nc_hl then
+      vim.api.nvim_set_hl(0, "NormalNC", saved_normal_nc_hl)
+    end
   end,
 })
 
