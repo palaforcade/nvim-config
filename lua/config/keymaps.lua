@@ -12,7 +12,7 @@ keymap("n", "<leader>bd", buffers.close, { desc = "Delete buffer" })
 -- Quick save/quit
 keymap("n", "<leader>w", "<cmd>w<cr>", { desc = "Save file" })
 keymap("n", "<leader>q", buffers.close, { desc = "Close buffer" })
-keymap("n", "<leader>qa", buffers.close_all, { desc = "Close all buffers" })
+keymap("n", "<leader>bD", buffers.close_all, { desc = "Close all buffers" })
 keymap("n", "<leader>Q", "<cmd>qa<cr>", { desc = "Quit Neovim" })
 keymap("n", "<leader>x", function()
   vim.cmd("w")
