@@ -11,7 +11,7 @@ return {
     { "<leader>ac", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "CodeCompanion actions" },
   },
   opts = {
-    strategies = {
+    interactions = {
       chat = { adapter = "claude_code" },
     },
     adapters = {

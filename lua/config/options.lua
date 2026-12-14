@@ -44,13 +44,10 @@ opt.undofile = true
 opt.swapfile = false
 opt.backup = false
 
--- Completion
-opt.completeopt = "menu,menuone,noselect"
-
 -- Mouse
 opt.mouse = "a"
 
--- Disable netrw (using neo-tree instead)
+-- Disable netrw (using oil instead)
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 

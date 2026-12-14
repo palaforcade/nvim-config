@@ -4,7 +4,7 @@ return {
     "nvim-lua/plenary.nvim",
     "nvim-telescope/telescope.nvim",
   },
-  ft = { "sql", "md", "yaml" },
+  ft = { "sql", "yaml" },
   keys = {
     { "<leader>drf", "<cmd>DbtRun<cr>", desc = "dbt: Run model" },
     { "<leader>drp", "<cmd>DbtRunAll<cr>", desc = "dbt: Run all models" },

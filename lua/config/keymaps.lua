@@ -2,11 +2,7 @@ local keymap = vim.keymap.set
 
 -- Window navigation handled by vim-tmux-navigator (Ctrl+h/j/k/l)
 
--- Deleting the last listed buffer with a plain `:bdelete` closes the window
--- instead of leaving it with an empty buffer, if another window (e.g. the
--- neo-tree sidebar) is open. With neo-tree's close_if_last_window, that
--- window close cascades into quitting Neovim entirely. Switching away from
--- the buffer before deleting it avoids ever leaving the window without one.
+-- Switch away before deleting so the window is never left without a buffer
 local function close_buffer()
   local buf = vim.api.nvim_get_current_buf()
   local alt = vim.fn.bufnr("#")

@@ -30,7 +30,7 @@ return {
     end,
   },
 
-  -- Buffer bar (shows open buffers, offsets around neo-tree sidebar)
+  -- Buffer bar
   {
     "akinsho/bufferline.nvim",
     version = "*",
@@ -43,14 +43,6 @@ return {
         show_close_icon = false,
         show_buffer_close_icons = true,
         diagnostics = "nvim_lsp",
-        offsets = {
-          {
-            filetype = "neo-tree",
-            text = "File Explorer",
-            highlight = "Directory",
-            separator = true,
-          },
-        },
       },
     },
   },

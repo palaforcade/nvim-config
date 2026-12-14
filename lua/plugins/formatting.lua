@@ -1,3 +1,5 @@
+local prettier = { "prettierd", "prettier", stop_after_first = true }
+
 return {
   {
     "stevearc/conform.nvim",
@@ -7,7 +9,7 @@ return {
       {
         "<leader>cf",
         function()
-          require("conform").format({ async = true, lsp_fallback = true })
+          require("conform").format({ async = true, lsp_format = "fallback" })
         end,
         mode = { "n", "v" },
         desc = "Format buffer",
@@ -17,40 +19,31 @@ return {
       formatters_by_ft = {
         lua = { "stylua" },
         python = { "ruff_organize_imports", "ruff_format" },
-        javascript = { "prettierd", "prettier", stop_after_first = true },
-        typescript = { "prettierd", "prettier", stop_after_first = true },
-        javascriptreact = { "prettierd", "prettier", stop_after_first = true },
-        typescriptreact = { "prettierd", "prettier", stop_after_first = true },
-        json = { "prettierd", "prettier", stop_after_first = true },
-        yaml = { "prettierd", "prettier", stop_after_first = true },
-        markdown = { "prettierd", "prettier", stop_after_first = true },
-        html = { "prettierd", "prettier", stop_after_first = true },
-        css = { "prettierd", "prettier", stop_after_first = true },
-        go = { "gofumpt" },
-        rust = { "rustfmt" },
-        sh = { "shfmt" },
+        javascript = prettier,
+        typescript = prettier,
+        javascriptreact = prettier,
+        typescriptreact = prettier,
+        json = prettier,
+        yaml = prettier,
+        markdown = prettier,
+        html = prettier,
+        css = prettier,
         terraform = { "terraform_fmt" },
         ["terraform-vars"] = { "terraform_fmt" },
       },
       format_on_save = {
         timeout_ms = 500,
-        lsp_fallback = true,
+        lsp_format = "fallback",
       },
     },
   },
 
-  -- Auto-install formatters via Mason
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
-    dependencies = { "williamboman/mason.nvim" },
-    cmd = { "MasonToolsInstall", "MasonToolsUpdate" },
+    dependencies = { "mason-org/mason.nvim" },
     event = { "BufReadPre", "BufNewFile" },
     opts = {
-      ensure_installed = {
-        "stylua",
-        "prettierd",
-        "ruff",
-      },
+      ensure_installed = { "stylua", "prettierd" },
     },
   },
 }

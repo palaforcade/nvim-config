@@ -1,152 +1,43 @@
-# Neovim Keyboard Shortcuts
+# Neovim config
 
-Minimal Neovim configuration with LSP, Telescope fuzzy finder, and Oil file explorer.
+lazy.nvim, native LSP (Mason), Telescope, oil, blink.cmp, conform, catppuccin.
 
-> **Leader Key:** `Space`
+Leader: `Space`. Press it and wait for which-key.
 
-## File Navigation
+## Layout
 
-| Shortcut | Action |
-|----------|--------|
-| `<Space>e` | Open file explorer (Oil) |
-| `<Space>ff` | Find files (all files) |
-| `<Space>fG` | Find files (git files only - faster) |
-| `<Space>fr` | Recent files |
-| `<Space>fb` | List open buffers |
-| `<Space>f/` | Search in current buffer |
+- `lua/config/`: options, keymaps, autocmds, lazy bootstrap
+- `lua/plugins/`: one file per concern
 
-## Search
+## Python (uv)
 
-| Shortcut | Action |
-|----------|--------|
-| `<Space>fg` | Live grep (search text in all files) |
-| `<Space>fc` | Find word under cursor |
-| `<Space>fh` | Search help docs |
+- `pyright` for types, `ruff` for lint and format (conform runs `ruff_organize_imports` + `ruff_format` on save).
+- Pyright's root is the nearest `uv.lock` or `.venv`, so uv workspace members use the workspace `.venv`.
+- Pyright uses `<root>/.venv/bin/python`. Run `uv sync` if imports are unresolved.
 
-## Code Navigation (LSP)
+## Keys
 
-| Shortcut | Action |
-|----------|--------|
-| `<Space>fs` | Document symbols (functions, classes in current file) |
-| `<Space>fS` | Workspace symbols (search symbols in entire project) |
-| `<Space>fd` | Show all diagnostics (errors/warnings) |
-| `gd` | Go to definition |
-| `gr` | Go to references |
-| `gI` | Go to implementation |
-| `K` | Show documentation |
-| `[d` | Previous diagnostic |
-| `]d` | Next diagnostic |
-| `<Space>d` | Show diagnostic float |
-
-## Code Actions
-
-| Shortcut | Action |
-|----------|--------|
-| `<Space>ca` | Code actions (fixes, refactors) |
-| `<Space>rn` | Rename symbol |
-
-## Git
-
-| Shortcut | Action |
-|----------|--------|
-| `]h` | Next change |
-| `[h` | Previous change |
-| `<Space>hp` | Preview change |
-| `<Space>hs` | Stage change |
-| `<Space>hr` | Reset change |
-| `<Space>hb` | Blame line |
-
-## Window Management
-
-| Shortcut | Action |
-|----------|--------|
-| `<C-h>` | Move to left window |
-| `<C-j>` | Move to lower window |
-| `<C-k>` | Move to upper window |
-| `<C-l>` | Move to right window |
-
-## Editing
-
-| Shortcut | Action |
-|----------|--------|
-| `<Space>w` | Save file |
-| `<Space>q` | Quit |
-| `<Space>bd` | Close buffer |
-| `<Esc>` | Clear search highlight |
-| `<` | Indent left (visual mode) |
-| `>` | Indent right (visual mode) |
-| `J` | Move line down (visual mode) |
-| `K` | Move line up (visual mode) |
-| `p` | Paste without yanking (visual mode) |
-
-## Scrolling
-
-| Shortcut | Action |
-|----------|--------|
-| `<C-d>` | Scroll down (centered) |
-| `<C-u>` | Scroll up (centered) |
-| `n` | Next search result (centered) |
-| `N` | Previous search result (centered) |
-
-## Completion (Insert Mode)
-
-| Shortcut | Action |
-|----------|--------|
-| `<C-Space>` | Trigger completion |
-| `<C-n>` | Next suggestion |
-| `<C-p>` | Previous suggestion |
-| `<CR>` | Confirm selection |
-| `<Tab>` | Next item / expand snippet |
-| `<S-Tab>` | Previous item |
-
-## Telescope Picker
-
-Inside Telescope fuzzy finder:
-
-| Shortcut | Action |
-|----------|--------|
-| `<C-j>` | Next result |
-| `<C-k>` | Previous result |
-| `<CR>` | Open file |
-| `<Esc>` / `q` | Close |
-| `<C-v>` | Open in vertical split |
-| `<C-x>` | Open in horizontal split |
-| `<C-q>` | Send to quickfix list |
-| `<C-d>` | Delete buffer (in buffer list) |
-
-## Oil File Explorer
-
-Inside Oil:
-
-| Shortcut | Action |
-|----------|--------|
-| `<CR>` | Open file/directory |
-| `-` | Go to parent directory |
-| `g.` | Toggle hidden files |
-| `<C-s>` | Open in vertical split |
-| `<C-h>` | Open in horizontal split |
-| `<C-c>` | Close Oil |
-| `g?` | Show help |
+| Key | Action |
+|-----|--------|
+| `<leader>e` | Toggle Oil at the last browsed directory |
+| `<leader>o` / `-` | Oil at workspace root / parent directory |
+| `<leader>ff` `fG` `fr` | Files / git files / recent |
+| `<leader>fg` `fc` `f/` | Grep / word under cursor / in buffer |
+| `<leader>fb` `fs` `fS` `fd` `fh` | Buffers / symbols / workspace symbols / diagnostics / help |
+| `gd` `gr` `gI` `gD` | Definition / references / implementation / declaration |
+| `K` | Hover |
+| `<leader>ca` `rn` `D` | Code action / rename / type definition |
+| `[d` `]d` `<leader>d` | Prev / next / show diagnostic |
+| `<leader>cf` | Format |
+| `<leader>cm` | Mason |
+| `<leader>th` | Toggle inlay hints |
+| `]h` `[h` `<leader>hs` `hr` `hp` `hb` | Git hunks |
+| `<leader>gd` `gh` `gH` `gc` | Diffview / file history / branch history / conflicts |
+| `<leader>aa` `an` `ac` | CodeCompanion chat / new / actions |
+| `<S-h>` `<S-l>` | Prev / next buffer |
+| `<leader>w` `q` `x` `bd` `Q` | Save / close / save+close / delete buffer / quit |
+| `<C-h/j/k/l>` | Move between splits and tmux panes |
 
 ## Commands
 
-| Command | Description |
-|---------|-------------|
-| `:Lazy` | Plugin manager |
-| `:Mason` | Install LSP servers |
-| `:Telescope` | Fuzzy finder |
-| `:Oil` | File explorer |
-| `:checkhealth` | System diagnostics |
-
-## Quick Start
-
-1. **Find a file:** `<Space>ff` then type filename
-2. **Search in project:** `<Space>fg` then type search term
-3. **Browse files:** `<Space>e` to open file explorer
-4. **Go to definition:** Put cursor on function, press `gd`
-5. **Fix errors:** Put cursor on error, press `<Space>ca`
-
----
-
-**Installation:** Clone to `~/.config/nvim`, run `nvim` and `:Lazy sync`
-**Add LSP servers:** `:Mason` then press `i` to install
+`:Lazy`, `:Mason`, `:checkhealth vim.lsp`, `:ConformInfo`
