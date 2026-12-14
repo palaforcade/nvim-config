@@ -35,6 +35,7 @@ Leader: `Space`. Press it and wait for which-key.
 | `<leader>gb` / `gB` | Blame line (popup) / toggle inline blame |
 | `<S-h>` `<S-l>` | Prev / next buffer |
 | `<leader>w` `q` `x` `bd` `bD` `Q` | Save / close / save+close / delete buffer / delete all buffers / quit |
+| `saiw"` `sd"` `sr"'` | Surround word with quotes / delete quotes / change `"` to `'` |
 | `<C-h/j/k/l>` | Move between splits and tmux panes |
 
 ## Commands
