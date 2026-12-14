@@ -20,7 +20,6 @@ return {
       icons = { mappings = false },
       spec = {
         { "<leader>f", group = "find" },
-        { "<leader>h", group = "git hunks" },
         { "<leader>b", group = "buffer" },
         { "<leader>a", group = "AI chat" },
         { "<leader>c", group = "code" },

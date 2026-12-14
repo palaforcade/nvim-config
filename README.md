@@ -1,6 +1,6 @@
 # Neovim config
 
-lazy.nvim, native LSP (Mason), Telescope, oil, blink.cmp, conform, catppuccin.
+lazy.nvim, native LSP (Mason), fzf-lua, oil, blink.cmp, conform, gitsigns, codediff, catppuccin.
 
 Leader: `Space`. Press it and wait for which-key.
 
@@ -31,8 +31,8 @@ Leader: `Space`. Press it and wait for which-key.
 | `<leader>cf` | Format |
 | `<leader>cm` | Mason |
 | `<leader>th` | Toggle inlay hints |
-| `]h` `[h` `<leader>hs` `hr` `hp` `hb` | Git hunks |
-| `<leader>gd` `gh` `gH` `gc` | Diffview / file history / branch history / conflicts |
+| `<leader>gd` | Diff view of working tree changes (`q` closes, `g?` for help) |
+| `<leader>gb` / `gB` | Blame line (popup) / toggle inline blame |
 | `<leader>aa` `an` `ac` | CodeCompanion chat / new / actions |
 | `<S-h>` `<S-l>` | Prev / next buffer |
 | `<leader>w` `q` `x` `bd` `Q` | Save / close / save+close / delete buffer / quit |

@@ -23,9 +23,7 @@ return {
           information = { "underline" },
         },
       },
-      telescope = {
-        enabled = true,
-      },
+      fzf = true,
       gitsigns = true,
       mini = {
         enabled = true,

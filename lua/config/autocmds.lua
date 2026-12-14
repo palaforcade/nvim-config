@@ -43,7 +43,7 @@ autocmd("FileType", {
 })
 
 -- Auto-cd to the git repo root (tab-local) so tools that rely on cwd
--- (git-conflict.nvim, telescope, etc.) work regardless of which file/subdir
+-- (pickers, plugins, etc.) work regardless of which file/subdir
 -- a buffer was opened from
 autocmd("BufEnter", {
   group = augroup("auto_root", { clear = true }),

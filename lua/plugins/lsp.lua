@@ -105,18 +105,6 @@ return {
         },
       })
 
-      vim.lsp.config("lua_ls", {
-        settings = {
-          Lua = {
-            diagnostics = { globals = { "vim" } },
-            workspace = {
-              library = { vim.env.VIMRUNTIME .. "/lua", vim.fn.stdpath("config") .. "/lua" },
-            },
-            telemetry = { enable = false },
-          },
-        },
-      })
-
       vim.lsp.config("vtsls", {
         settings = {
           typescript = {
