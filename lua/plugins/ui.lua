@@ -45,18 +45,9 @@ return {
 
   -- Buffer bar
   {
-    "akinsho/bufferline.nvim",
-    version = "*",
-    dependencies = { "echasnovski/mini.icons" },
+    "echasnovski/mini.tabline",
+    version = false,
     event = "VeryLazy",
-    opts = {
-      options = {
-        mode = "buffers",
-        separator_style = "slant",
-        show_close_icon = false,
-        show_buffer_close_icons = true,
-        diagnostics = "nvim_lsp",
-      },
-    },
+    opts = {},
   },
 }
