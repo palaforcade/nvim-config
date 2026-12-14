@@ -25,7 +25,7 @@ return {
       ["<C-h>"] = false,
       ["<C-l>"] = false,
       ["<C-x>"] = { "actions.select", opts = { horizontal = true } },
-      ["q"] = "actions.close",
+      ["q"] = { desc = "Close (quit if last)", callback = require("config.buffers").close },
     },
   },
   config = function(_, opts)
