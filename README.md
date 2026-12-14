@@ -33,7 +33,6 @@ Leader: `Space`. Press it and wait for which-key.
 | `<leader>th` | Toggle inlay hints |
 | `<leader>gd` | Diff view of working tree changes (`q` closes, `g?` for help) |
 | `<leader>gb` / `gB` | Blame line (popup) / toggle inline blame |
-| `<leader>aa` `an` `ac` | CodeCompanion chat / new / actions |
 | `<S-h>` `<S-l>` | Prev / next buffer |
 | `<leader>w` `q` `x` `bd` `Q` | Save / close / save+close / delete buffer / quit |
 | `<C-h/j/k/l>` | Move between splits and tmux panes |

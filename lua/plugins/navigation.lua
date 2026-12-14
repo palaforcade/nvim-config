@@ -21,7 +21,6 @@ return {
       spec = {
         { "<leader>f", group = "find" },
         { "<leader>b", group = "buffer" },
-        { "<leader>a", group = "AI chat" },
         { "<leader>c", group = "code" },
         { "<leader>g", group = "git" },
         { "<leader>d", group = "dbt / diagnostic" },
