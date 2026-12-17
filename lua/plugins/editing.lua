@@ -1,13 +1,13 @@
 return {
   {
-    "echasnovski/mini.pairs",
+    "nvim-mini/mini.pairs",
     version = false,
     event = "InsertEnter",
     opts = {},
   },
 
   {
-    "echasnovski/mini.surround",
+    "nvim-mini/mini.surround",
     version = false,
     event = "VeryLazy",
     opts = {},

@@ -11,7 +11,7 @@ end
 
 return {
   "ibhagwan/fzf-lua",
-  dependencies = { "echasnovski/mini.icons" },
+  dependencies = { "nvim-mini/mini.icons" },
   cmd = "FzfLua",
   keys = {
     { "<leader>ff", function() require("fzf-lua").files(scoped()) end, desc = "Find files" },

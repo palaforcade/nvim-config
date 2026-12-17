@@ -11,7 +11,7 @@ end
 return {
   "stevearc/oil.nvim",
   lazy = false,
-  dependencies = { "echasnovski/mini.icons" },
+  dependencies = { "nvim-mini/mini.icons" },
   keys = {
     { "<leader>e", toggle, desc = "Toggle file explorer (last dir)" },
     { "<leader>o", function() require("oil").open(vim.fn.getcwd()) end, desc = "File explorer at root" },

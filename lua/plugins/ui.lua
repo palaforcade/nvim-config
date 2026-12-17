@@ -1,7 +1,7 @@
 return {
   -- Icons (also provides nvim-web-devicons for plugins that expect it)
   {
-    "echasnovski/mini.icons",
+    "nvim-mini/mini.icons",
     lazy = true,
     opts = {},
     init = function()
@@ -14,7 +14,7 @@ return {
 
   -- Minimal statusline
   {
-    "echasnovski/mini.statusline",
+    "nvim-mini/mini.statusline",
     version = false,
     event = "VeryLazy",
     config = function()
@@ -45,7 +45,7 @@ return {
 
   -- Buffer bar
   {
-    "echasnovski/mini.tabline",
+    "nvim-mini/mini.tabline",
     version = false,
     event = "VeryLazy",
     opts = {},
